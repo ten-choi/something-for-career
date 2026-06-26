@@ -1,0 +1,38 @@
+package com.example.demo.common.exception;
+
+import org.springframework.http.HttpStatus;
+
+public class BusinessException extends RuntimeException {
+
+    private final HttpStatus status;
+
+    public BusinessException(String message, HttpStatus status) {
+        super(message);
+        this.status = status;
+    }
+
+    public HttpStatus getStatus() {
+        return status;
+    }
+
+    public static BusinessException notFound(String message) {
+        return new BusinessException(message, HttpStatus.NOT_FOUND);
+    }
+
+    public static BusinessException badRequest(String message) {
+        return new BusinessException(message, HttpStatus.BAD_REQUEST);
+    }
+
+    public static BusinessException conflict(String message) {
+        return new BusinessException(message, HttpStatus.CONFLICT);
+    }
+
+    public static BusinessException unauthorized(String message) {
+        return new BusinessException(message, HttpStatus.UNAUTHORIZED);
+    }
+
+    public static BusinessException tooManyRequests(String message) {
+        return new BusinessException(message, HttpStatus.TOO_MANY_REQUESTS);
+    }
+}
+
